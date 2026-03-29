@@ -10,32 +10,31 @@
 // var_dump($_REQUEST);
 // var_dump($_ENV);
 
-echo 'hello ' . ($_COOKIE['name'] ?? 'stranger') . '<br>';
+// echo 'hello ' . ($_COOKIE['name'] ?? 'stranger') . '<br>';
+session_start();
 
 if (isset($_POST['submit'])) {
-    $name = htmlspecialchars($_POST['name']);
-    $age = htmlspecialchars($_POST['age']);
-    setcookie('name', $name);
-    setcookie('age', $age);
-    // $name = filter_input(INPUT_POST, 'name', FILTER_SANITIZE_SPECIAL_CHARS);
-    // var_dump($name);
-    echo $name . ' | '; 
-    echo $age;
-    var_dump($GLOBALS);
-    var_dump($_COOKIE);
-    // echo $_GET['name'];
+    setcookie('cookie', 'coolCookie');
+    $username = htmlspecialchars($_POST['username']);
+    $password = htmlspecialchars($_POST['password']);
+    if ($username == 'john' && $password == '1234') {
+        $_SESSION['username'] = $username;
+        header('Location: /second_page.php');
+    } else {
+        echo 'Incorrect login info';
+    }
 }
 
 ?>
 
 <form action="<?= $_SERVER['PHP_SELF'] ?>" method="POST">
-    <label for="name">Name: </label>
-    <input type="text" name="name">
+    <label for="name">Username: </label>
+    <input type="text" name="username">
 
     <br>
 
-    <label for="age">Age: </label>
-    <input type="text" name="age">
+    <label for="age">password: </label>
+    <input type="password" name="password">
 
     <br>
 
