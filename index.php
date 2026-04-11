@@ -12,13 +12,38 @@
 
 // echo 'hello ' . ($_COOKIE['name'] ?? 'stranger') . '<br>';
 session_start();
+require_once 'helpers.php';
+
+
+if (empty($_SESSION['users'])) {
+    $_SESSION['users'] = [
+        [
+            'username' => 'john',
+            'password' => '1234'
+        ],
+        [
+            'username' => 'test',
+            'password' => '1234'
+        ],
+    ];
+}
+
+$users = $_SESSION['users'];
+
+// dd($users);
 
 if (isset($_POST['submit'])) {
     setcookie('cookie', 'coolCookie');
     $username = htmlspecialchars($_POST['username']);
     $password = htmlspecialchars($_POST['password']);
-    if ($username == 'john' && $password == '1234') {
-        $_SESSION['username'] = $username;
+    $users = $_SESSION['users'];
+    // $user = array_filter($users, fn($u) => $u['username'] === $username)[0] ?? null;
+    $user = current(array_filter($users, fn($u) => $u['username'] === $username)) ?: null;
+    // $user = !empty($exists) ? $exists[0] : null;
+
+    // dd($users, $user);
+    if (!empty($user) && $password == $user['password']) {
+        $_SESSION['username'] = $user['username'];
         header('Location: /second_page.php');
     } else {
         echo 'Incorrect login info';
@@ -39,5 +64,6 @@ if (isset($_POST['submit'])) {
     <br>
 
     <input type="submit" name="submit" value="submit">
+    <a href="create_accoutn.php">create account</a>
 
 </form>
